@@ -85,6 +85,30 @@
     }else{out.focus();out.select();if(status)status.textContent='Press Ctrl/Cmd + C to copy.';}
   });
 
+  var ai=document.getElementById('rb-ai');
+  ai&&ai.addEventListener('click',function(){
+    if(!out.value){build();}
+    var orig=ai.textContent;ai.disabled=true;ai.textContent='Polishing…';if(status)status.textContent='';
+    var payload={situation:sit.value,tone:tone.value,customerName:(cust&&cust.value)||'',businessName:(biz&&biz.value)||'',note:out.value};
+    var endpoints=['/.netlify/functions/reply-draft','/api/reply-draft'];
+    var done=function(msg){ai.disabled=false;ai.textContent=orig;if(status&&msg)status.textContent=msg;};
+    track('reply_ai_requested',{situation:sit.value,tone:tone.value});
+    (function tryNext(i){
+      if(i>=endpoints.length){return done('Could not reach AI just now — your reply is ready to copy.');}
+      var ctrl=new AbortController(),t=setTimeout(function(){ctrl.abort();},12000);
+      fetch(endpoints[i],{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(payload),signal:ctrl.signal})
+        .then(function(r){clearTimeout(t);return r.json().then(function(j){return{status:r.status,ok:r.ok,j:j};},function(){return{status:r.status,ok:r.ok,j:{}};});})
+        .then(function(res){
+          if(res.ok&&res.j&&res.j.reply){out.value=res.j.reply;if(bubble)bubble.textContent=res.j.reply;track('reply_ai_polished',{situation:sit.value,tone:tone.value});return done('Polished with AI ✨ Read it, then copy.');}
+          if(res.status===404){return tryNext(i+1);}
+          if(res.status===429){return done('AI is busy right now — your template reply is ready to copy.');}
+          if(res.status===503){return done('AI polish is off right now — your template reply is ready to copy.');}
+          return done('Could not polish just now — your template reply is ready to copy.');
+        })
+        .catch(function(){clearTimeout(t);tryNext(i+1);});
+    })(0);
+  });
+
   track('tool_opened',{tool:'whatsapp_reply_builder'});
   build();
 })();
