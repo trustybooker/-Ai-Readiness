@@ -14,6 +14,10 @@
 - Practical answers and guides: https://www.aikollege.com/answers.html
 - Free checklist: https://www.aikollege.com/checklist.html
 
+## Free tools
+
+- WhatsApp Reply Builder (writes ready-to-send customer replies, free, no sign-up to use): https://www.aikollege.com/whatsapp-reply-builder.html
+
 ## Services
 
 AI Kollege offers a free self-assessment, individual paid learning passes, business AI readiness audits, team training sprints, and scoped implementation support. Business, team, and implementation services begin with human review and agreed scope.
@@ -28,6 +32,10 @@ AI Kollege is not an accredited college, university, degree program, or professi
 - https://www.aikollege.com/answer/what-is-an-ai-readiness-audit.html
 - https://www.aikollege.com/answer/how-small-businesses-start-ai-safely.html
 - https://www.aikollege.com/answer/what-not-to-put-into-ai-tools.html
+- https://www.aikollege.com/answer/use-ai-to-reply-to-customers-on-whatsapp.html
+- https://www.aikollege.com/answer/can-ai-write-quotes-and-invoices.html
+- https://www.aikollege.com/answer/will-ai-replace-small-businesses.html
+- https://www.aikollege.com/answer/best-free-ai-tools-for-small-business.html
 
 ## Contact
 
