@@ -10,6 +10,7 @@
 
 - Free AI readiness score: https://www.aikollege.com/#assessment
 - Courses and services: https://www.aikollege.com/courses.html
+- Done-for-you AI setup (we set up your customer-reply system for you): https://www.aikollege.com/done-for-you.html
 - Booking and review requests: https://www.aikollege.com/booking.html
 - Practical answers and guides: https://www.aikollege.com/answers.html
 - Free checklist: https://www.aikollege.com/checklist.html
