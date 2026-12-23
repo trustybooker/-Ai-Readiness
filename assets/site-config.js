@@ -15,8 +15,8 @@ window.AIKOLLEGE_SITE_CONFIG = {
     plausibleDomain: ''
   },
   payments: {
-    aiStarterPass: 'https://buy.stripe.com/00w28qa1L0S89vzfjP2Nq09',
-    aiJobProductivityPass: 'https://buy.stripe.com/5kQaEWfm558o7nr2x32Nq0a',
+    aiStarterPass: 'https://buy.stripe.com/00w14p7RF6Ri7iU4cO00000',
+    aiJobProductivityPass: 'https://buy.stripe.com/dRmaEZeg33F67iU24G00001',
     businessAiReadinessAudit: '',
     teamTrainingDeposit: '',
     implementationReviewDeposit: '',
